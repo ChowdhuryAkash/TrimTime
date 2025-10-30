@@ -1,0 +1,242 @@
+:root {
+  /* Slightly refine some local variables for the Home styles */
+  --home-gap: 1rem;
+  --card-bg: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  --card-border: rgba(255,255,255,0.04);
+  --section-padding: 1rem;
+}
+
+.home-page {
+  min-height: 100vh;
+  padding: 1.5rem;
+  color: var(--text);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(33,58,77,0.12), transparent 10%), linear-gradient(180deg,#021018 0%, #04131a 100%);
+}
+
+/* General section card used for clear visual division */
+.section-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: var(--section-padding);
+  box-shadow: 0 8px 28px rgba(2,6,10,0.32);
+  margin-bottom: 1rem;
+}
+
+/* section header + icons */
+.section-header { display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem }
+.section-icon { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; background: rgba(255,255,255,0.02); border-radius:8px; color:var(--muted); }
+.section-title { margin:0; font-size:1.02rem; font-weight:800 }
+
+/* booking */
+.booking-section .no-booking { color:var(--muted); padding:0.6rem 0 }
+.booking-card { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:0.6rem; background: rgba(255,255,255,0.01); border-radius:10px }
+.bk-salon { font-weight:800 }
+.bk-meta { color:var(--muted) }
+.btn.small { padding:0.4rem 0.8rem; border-radius:8px; background:#000; color:#fff; border:none }
+
+.home-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--home-gap);
+  margin-bottom: 0.75rem;
+  padding: 0.2rem 0.4rem;
+}
+.home-left { display:flex; align-items:center; gap:0.8rem }
+.home-greet { display:flex; flex-direction:column }
+.app-logo { width:96px; height:96px; object-fit:contain; border-radius:12px; box-shadow: 0 10px 28px rgba(2,6,10,0.6); background: linear-gradient(180deg,#0b1620,#071018); padding:8px }
+
+/* greeting removed — keep spacing consistent when logo is larger */
+.greet-text { display:none }
+.greet-name { display:none }
+
+.home-user .user-icon { background: linear-gradient(135deg,#0f1720,#081017); color:#fff; width:56px; height:56px; display:flex; align-items:center; justify-content:center; border-radius:12px; font-weight:700; box-shadow: 0 10px 24px rgba(0,0,0,0.6) }
+.home-user .user-icon svg { display:block; color: #fff }
+
+.home-controls { margin-bottom: 0; display:flex; flex-direction:column; gap:1rem }
+.fav-row { margin-bottom: 0 }
+.fav-empty { color:var(--muted); font-size:0.95rem }
+.fav-scroll { display:flex; gap:0.75rem; overflow:auto; padding-bottom:6px; -webkit-overflow-scrolling: touch }
+.fav-scroll::-webkit-scrollbar { height:8px }
+.fav-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.04); border-radius:8px }
+
+.fav-card {
+  min-width:220px;
+  background: rgba(255,255,255,0.01);
+  color:var(--text);
+  padding:0.6rem 0.9rem;
+  border-radius:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition: transform .12s ease;
+}
+.fav-card:hover { transform: translateY(-4px); }
+.fav-name { font-weight:700; font-size:0.98rem }
+.fav-sub { font-size:0.86rem; color:var(--muted) }
+
+/* emphasize waiting number inside favourite cards */
+.fav-sub .waiting-num { color: var(--accent); font-weight:800; font-size:0.98rem; margin-right:6px }
+
+/* slightly de-emphasize price chips in the favourites area so waiting counts stand out more */
+.fav-saloon-card .price-chip.small.primary {
+  background: rgba(255,183,3,0.12); /* softer, less saturated */
+  color: var(--text); /* keep readable but not as bold as black */
+  font-weight:600;
+  border-color: rgba(255,183,3,0.06);
+}
+
+/* slightly reduce emphasis of non-primary price chips in favs (if present) */
+.fav-saloon-card .price-chip.small { background: rgba(255,255,255,0.02); color: var(--muted); font-weight:600 }
+.fav-heart { background:transparent; border:none; color:var(--muted); font-size:1.05rem; cursor:pointer; padding:6px; border-radius:8px }
+.fav-heart.is-fav { color: var(--accent); background: rgba(255,183,3,0.08) }
+
+.search-row { display:flex; gap:1rem; align-items:flex-start; flex-wrap:wrap }
+.village-and-sort { display:flex; gap:0.8rem; align-items:flex-end }
+.village-select { min-width:180px }
+.sort-select-wrap { min-width:160px }
+.sr-label { display:block; color:var(--muted); margin-bottom:0.35rem; font-size:0.9rem }
+.village-select select, .sort-select-wrap select { width:100%; padding:0.6rem; border-radius:10px; background:rgba(255,255,255,0.02); color:var(--text); border:1px solid rgba(255,255,255,0.04) }
+
+.search-area { flex:1; min-width:200px }
+.search-input-wrap { position:relative; display:block }
+.search-icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none }
+.search-input {
+  width:100%;
+  padding:0.85rem 0.9rem 0.85rem 40px;
+  border-radius:10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.06);
+  color:var(--text);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.01);
+}
+.search-input:focus { outline: none; box-shadow: 0 6px 18px rgba(7,22,30,0.45) }
+.sort-select { width:190px; padding:0.7rem; border-radius:10px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); color:var(--text) }
+
+.saloon-list { margin-top:1rem; display:flex; flex-direction:column; gap:0.75rem }
+.saloon-card {
+  display:flex; 
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:stretch;
+  border-radius:10px;
+  background: rgba(255,255,255,0.02);
+  overflow:hidden;
+  position: relative;
+}
+.saloon-card:hover { transform: translateY(-4px); transition: transform .14s ease }
+.sal-img { width:100%; height:160px; object-fit:cover; display:block }
+.sal-img-wrap { position:relative; display:block }
+.sal-img-wrap .open-tag { position:absolute; top:10px; left:10px; z-index:25; padding:6px 8px; border-radius:8px; font-weight:800; font-size:0.85rem; box-shadow: 0 6px 18px rgba(0,0,0,0.45) }
+.open-tag.open { background: rgba(34,197,94,0.95); color:#041017; }
+.open-tag.closed { background: linear-gradient(90deg,#ef4444,#dc2626); color:#fff; border:1px solid rgba(0,0,0,0.18); box-shadow: 0 8px 28px rgba(220,38,38,0.18) }
+
+/* Visual 'unserviceable' treatment for closed salons: desaturate and dim images */
+.saloon-card.closed .sal-img,
+.fav-saloon-card.closed .fav-thumb img { filter: grayscale(100%) contrast(0.9) brightness(0.55); opacity:0.85 }
+
+/* Details page gallery images when closed */
+.salon-details.closed .gallery img { filter: grayscale(100%) contrast(0.9) brightness(0.55); opacity:0.9 }
+.fav-overlay { position:absolute; top:10px; right:10px; z-index:20; background: rgba(255,255,255,0.12); color:#111; border-radius:10px; padding:8px; border:1px solid rgba(0,0,0,0.18); box-shadow: 0 6px 18px rgba(0,0,0,0.45); font-weight:700 }
+.fav-overlay:hover { transform: translateY(-2px); }
+.fav-overlay.is-fav { background: var(--accent); color:#111; border-color: rgba(0,0,0,0.12) }
+.sal-details { padding:0.8rem 0.9rem; display:flex; flex-direction:column; gap:0.35rem }
+.sal-name { font-weight:800; font-size:1.02rem }
+.sal-sub { color:var(--muted); font-size:0.92rem }
+.sal-meta { color:var(--muted); font-weight:600 }
+.sal-actions { margin-top:6px }
+
+/* price chips */
+.price-row { display:flex; gap:0.5rem; margin-top:6px; flex-wrap:wrap }
+.price-chip { background: rgba(0,0,0,0.08); color:#fff; padding:6px 8px; border-radius:8px; font-weight:600; font-size:0.88rem; border:1px solid rgba(255,255,255,0.03) }
+.price-chip.small { padding:4px 6px; font-size:0.78rem }
+.price-chip.primary { background: linear-gradient(90deg,#ffd966,#ffb703); color:#111; font-weight:800; border-color: rgba(0,0,0,0.08) }
+
+/* favourite small salon cards */
+.fav-saloon-card { display:flex; gap:0.6rem; align-items:center; min-width:220px; background: rgba(255,255,255,0.01); padding:0.5rem; border-radius:10px }
+.fav-saloon-card .open-tag { padding:4px 6px; border-radius:6px; font-size:0.8rem }
+.fav-thumb img { width:84px; height:56px; object-fit:cover; border-radius:8px }
+.fav-info { display:flex; flex-direction:column; gap:0.2rem; flex:1 }
+.fav-saloon-card .fav-heart.small { margin-left:8px; padding:6px 8px; border-radius:8px }
+.fav-heart.big { font-size:1.25rem; background:transparent; border:none; cursor:pointer; color:var(--muted); padding:8px; border-radius:10px }
+.fav-heart.big.is-fav { color:var(--accent); background: rgba(255,183,3,0.08) }
+
+.no-results { color:var(--muted); padding:1rem; text-align:center }
+
+.sal-list-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:0.8rem }
+
+/* Salon details page styles (simple, reuse existing variables) */
+.salon-details .gallery { display:flex; gap:0.5rem; overflow:auto; padding-bottom:8px }
+.salon-details .gallery img { width:180px; height:120px; object-fit:cover; border-radius:8px }
+.salon-details .service-list { display:flex; flex-direction:column; gap:0.5rem; margin-top:0.25rem }
+.salon-details .service-row { display:flex; justify-content:space-between; align-items:center; padding:0.6rem; background: rgba(255,255,255,0.01); border-radius:8px }
+.salon-details .service-label { font-weight:700 }
+.salon-details .service-price { font-weight:800; color:var(--accent) }
+.book-btn {
+  padding:1rem 1.6rem;
+  /* brighter, warmer gradient for stronger emphasis */
+  background: linear-gradient(90deg,#ff8c00 0%, #ff9f0a 35%, #ffd966 100%);
+  color:#041017;
+  border:none;
+  border-radius:16px;
+  font-weight:900;
+  font-size:1.08rem;
+  padding:1.1rem 1.8rem;
+  box-shadow: 0 28px 90px rgba(255,140,0,0.26), 0 10px 40px rgba(255,150,30,0.16), inset 0 1px 0 rgba(255,255,255,0.45);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  will-change: transform;
+  display:inline-block;
+  text-align:center;
+  cursor:pointer;
+  position:relative;
+  transform-origin:center center;
+  animation: btn-dance 1.7s ease-in-out infinite;
+}
+.book-btn::after {
+  /* subtle neon glow ring */
+  content: '';
+  position: absolute;
+  left: -6px; right: -6px; top: -6px; bottom: -6px;
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(255,159,10,0.18);
+  opacity: 0.9;
+  z-index: -1;
+}
+.book-btn:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 34px 98px rgba(255,160,30,0.32), 0 12px 40px rgba(255,142,0,0.20) }
+.book-btn:active { transform: translateY(-2px) scale(0.995) }
+.book-btn:focus { outline: none; box-shadow: 0 34px 98px rgba(255,160,30,0.36), 0 0 0 8px rgba(255,191,51,0.14) }
+
+@keyframes btn-dance {
+  0% { transform: translateY(0) scale(1) rotate(0deg) }
+  20% { transform: translateY(-6px) scale(1.06) rotate(-1.5deg) }
+  45% { transform: translateY(4px) scale(0.98) rotate(1.8deg) }
+  70% { transform: translateY(-3px) scale(1.04) rotate(-0.8deg) }
+  100% { transform: translateY(0) scale(1) rotate(0deg) }
+}
+
+/* respect user's reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .book-btn { animation: none; transition: box-shadow .12s ease; }
+}
+.closed-note { padding:0.6rem 0.8rem; background: rgba(255,255,255,0.02); color:var(--muted); border-radius:8px; font-weight:700 }
+
+@media (max-width:860px) {
+  .fav-card { min-width:180px }
+  .village-select { min-width:140px }
+  .sort-select { width:140px }
+  .sal-list-grid { grid-template-columns: repeat(2, 1fr) }
+}
+
+@media (max-width:560px) {
+  .home-top { align-items:flex-start }
+  .app-logo { width:80px; height:80px }
+  .fav-card { min-width:150px }
+  .search-row { flex-direction:column }
+  .search-controls { flex-direction:column; gap:0.5rem }
+  .sort-select { width:100% }
+  .sal-list-grid { grid-template-columns: 1fr }
+}
